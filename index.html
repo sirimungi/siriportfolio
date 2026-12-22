@@ -267,15 +267,6 @@ footer .supervisors{color:var(--muted);margin-bottom:6px}
           <p class="where">UCF VERA · Orlando, FL · M.S. CS, UCF</p>
         </div>
       </div>
-      <div class="trace" aria-label="Illustration of how the VERA AI guide answers a question">
-        <div class="trace-head"><span>Agent trace · illustration</span><span class="live">● VERA AI guide</span></div>
-        <div class="trace-step"><span class="node">1</span><div><b>Retrieve</b><span>Contextual RAG over platform knowledge</span></div><span class="ok">✓</span></div>
-        <div class="trace-step"><span class="node">2</span><div><b>Act via MCP tools</b><span>LangGraph workflow, multi-turn study setup</span></div><span class="ok">✓</span></div>
-        <div class="trace-step"><span class="node">3</span><div><b>Guardrails</b><span>Grounded answers, safe failure modes</span></div><span class="ok">✓</span></div>
-        <div class="trace-step"><span class="node">4</span><div><b>Evaluate</b><span>Evals before and after release</span></div><span class="ok">✓</span></div>
-        <div class="trace-step"><span class="node">5</span><div><b>Answer</b><span>Researcher configures the study, in-app</span></div><span class="ok">✓</span></div>
-        <p class="trace-foot">Stylized flow of the production guide — not live data.</p>
-      </div>
     </div>
   </div>
   <div class="metrics" aria-label="Production proof points">
@@ -624,7 +615,6 @@ document.querySelectorAll('[data-copy-email]').forEach(function(btn){
   });
 });
 
-// Agent trace: light steps in sequence, then leave all on
 var steps = document.querySelectorAll('.trace-step');
 if (reduced || !steps.length) {
   steps.forEach(function(s){ s.classList.add('on'); });
