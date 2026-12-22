@@ -1,24 +1,545 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Siri Mungi is a software engineer who builds backends, distributed systems, and full stack platforms for research and enterprise."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <title>Siri Mungi | Software Engineer</title>
-    <script type="module" crossorigin src="/siriportfolio/assets/index-FHm0AIOj.js"></script>
-    <link rel="stylesheet" crossorigin href="/siriportfolio/assets/index-BjU8yUeO.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siri Mungi | Applied AI Engineer</title>
+<meta name="description" content="Siri Mungi is an Applied AI and full-stack software engineer building production agent systems and platforms that hold up. LangGraph, MCP, RAG, React, TypeScript, Node.js, Java.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#071426; --navy-2:#0b1d33; --navy-3:#10263f;
+  --teal:#2dd4bf; --teal-dim:rgba(45,212,191,.12);
+  --ink:#e6eef7; --muted:#9db4c8; --faint:#6b859c;
+  --line:rgba(157,180,200,.16); --card:rgba(16,38,63,.55);
+  --radius:16px; --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(45,212,191,.14), transparent 60%),
+    radial-gradient(700px 500px at -10% 30%, rgba(56,130,246,.10), transparent 60%),
+    var(--navy);
+  color:var(--ink);
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  line-height:1.65; -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--teal);color:var(--navy)}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+
+/* Nav */
+header.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(7,20,38,.82);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:1.15rem;color:var(--ink);letter-spacing:.02em}
+.logo span{color:var(--teal)}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:.92rem;font-weight:500}
+nav.links a:hover{color:var(--teal);text-decoration:none}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 20px;border-radius:10px;font-weight:600;font-size:.95rem;
+  border:1px solid var(--teal);color:var(--teal);background:transparent;cursor:pointer;
+  transition:background .2s,color .2s,transform .15s;font-family:inherit;
+}
+.btn:hover{background:var(--teal-dim);text-decoration:none}
+.btn.solid{background:var(--teal);color:var(--navy)}
+.btn.solid:hover{background:#5eead4}
+.btn.small{padding:7px 16px;font-size:.88rem}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+
+/* Hero */
+.hero{padding:96px 0 72px}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border:1px solid rgba(45,212,191,.4);border-radius:999px;
+  background:var(--teal-dim);color:var(--teal);font-size:.85rem;font-weight:600;margin-bottom:28px;
+}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,212,191,.5)}70%{box-shadow:0 0 0 8px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
+.hero .hi{color:var(--teal);font-family:'JetBrains Mono',monospace;font-size:1rem;margin-bottom:14px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.hero h1 .accent{color:var(--teal)}
+.hero .sub{font-size:clamp(1.1rem,2.4vw,1.35rem);color:var(--muted);max-width:720px;margin:24px 0 36px}
+.hero .sub strong{color:var(--ink)}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:56px}
+.metrics{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;
+}
+.metric{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px 20px;
+}
+.metric .num{font-size:1.9rem;font-weight:800;color:var(--teal);line-height:1.1}
+.metric .label{color:var(--muted);font-size:.9rem;margin-top:6px}
+
+/* Sections */
+section{padding:72px 0}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:40px}
+.sec-head .no{font-family:'JetBrains Mono',monospace;color:var(--teal);font-size:1rem}
+.sec-head h2{font-size:clamp(1.6rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.01em}
+.sec-head .rule{flex:1;height:1px;background:var(--line);align-self:center}
+.lead{color:var(--muted);max-width:760px;font-size:1.05rem;margin-bottom:32px}
+.lead strong{color:var(--ink)}
+
+/* Case studies */
+.case{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:32px;margin-bottom:24px;
+}
+.case-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.case h3{font-size:1.35rem;font-weight:700}
+.case .where{color:var(--faint);font-family:'JetBrains Mono',monospace;font-size:.85rem}
+.case .tagline{color:var(--teal);font-weight:600;margin-bottom:22px}
+.pbr{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.pbr h4{
+  font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--teal);margin-bottom:8px;
+}
+.pbr p,.pbr li{color:var(--muted);font-size:.96rem}
+.pbr ul{list-style:none}
+.pbr li{padding-left:18px;position:relative;margin-bottom:6px}
+.pbr li::before{content:"▹";position:absolute;left:0;color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{
+  font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:rgba(7,20,38,.5);
+}
+
+/* Projects */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filter-btn{
+  padding:8px 18px;border-radius:999px;border:1px solid var(--line);
+  background:transparent;color:var(--muted);font-family:inherit;font-weight:600;
+  font-size:.9rem;cursor:pointer;transition:all .2s;
+}
+.filter-btn:hover{color:var(--teal);border-color:var(--teal)}
+.filter-btn.active{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.project{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px;display:flex;flex-direction:column;gap:12px;
+  transition:transform .2s,border-color .2s;
+}
+.project:hover{transform:translateY(-4px);border-color:rgba(45,212,191,.45)}
+.project .kind{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.project h3{font-size:1.15rem;font-weight:700}
+.project p{color:var(--muted);font-size:.95rem;flex:1}
+.project .stat{font-weight:700;color:var(--ink)}
+.project.hidden{display:none}
+
+/* Toolbox */
+.toolbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.tool-group{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.tool-group h3{font-size:1rem;font-weight:700;margin-bottom:14px;color:var(--ink)}
+.tool-group h3 span{color:var(--teal)}
+.tool-group ul{list-style:none}
+.tool-group li{color:var(--muted);padding:5px 0 5px 18px;position:relative;font-size:.95rem}
+.tool-group li::before{content:"▹";position:absolute;left:0;color:var(--teal)}
+
+/* Timeline */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.job{position:relative;padding-bottom:36px}
+.job:last-child{padding-bottom:0}
+.job::before{
+  content:"";position:absolute;left:-28px;top:7px;width:12px;height:12px;border-radius:50%;
+  background:var(--navy);border:3px solid var(--teal);
+}
+.job .when{font-family:'JetBrains Mono',monospace;color:var(--faint);font-size:.85rem}
+.job h3{font-size:1.15rem;font-weight:700;margin:4px 0}
+.job h3 span{color:var(--teal)}
+.job p{color:var(--muted);max-width:780px;font-size:.97rem}
+
+/* Education / contact */
+.edu{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 32px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;
+}
+.edu h3{font-size:1.15rem}
+.edu p{color:var(--muted)}
+.edu .gpa{font-size:1.6rem;font-weight:800;color:var(--teal)}
+.contact{text-align:center;padding:88px 0}
+.contact h2{font-size:clamp(2rem,5vw,3rem);font-weight:800;margin-bottom:18px}
+.contact p{color:var(--muted);max-width:600px;margin:0 auto 34px;font-size:1.05rem}
+.contact-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;align-items:center}
+.copy-status{color:var(--teal);font-size:.9rem;min-height:1.4em;margin-top:16px;font-weight:600}
+.socials{display:flex;gap:22px;justify-content:center;margin-top:36px}
+.socials a{color:var(--muted);display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem}
+.socials a:hover{color:var(--teal);text-decoration:none}
+.socials svg{width:20px;height:20px;fill:currentColor}
+
+footer{border-top:1px solid var(--line);padding:32px 0 40px;text-align:center;color:var(--faint);font-size:.9rem}
+footer .supervisors{color:var(--muted);margin-bottom:6px}
+
+/* Reveal (progressive enhancement: content visible without JS) */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .badge .dot{animation:none}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="Siri Mungi home">Siri<span>.</span></a>
+    <nav class="links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#toolbox">Toolbox</a>
+      <a href="#experience">Experience</a>
+      <a class="btn small" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="wrap hero">
+    <div class="badge"><span class="dot" aria-hidden="true"></span> Open to Applied AI &amp; full-stack roles · Orlando, FL · Relocation anywhere</div>
+    <p class="hi">Hi, my name is</p>
+    <h1>Siri Mungi.<br>I build <span class="accent">production agent systems</span> and platforms that hold up.</h1>
+    <p class="sub">Applied AI engineer shipping <strong>LangGraph / MCP agents with RAG, evaluations, and guardrails</strong> inside a live research platform at UCF — on top of the React, TypeScript, Node.js, and Java systems underneath. Before that: banking middleware at Temenos and tax software at Thomson Reuters.</p>
+    <div class="hero-cta">
+      <a class="btn solid" href="#work">See the work</a>
+      <a class="btn" href="#contact">Say hello</a>
+    </div>
+    <div class="metrics" aria-label="Production proof points">
+      <div class="metric"><div class="num">238</div><div class="label">Playwright tests owned end to end · 91% coverage in CI</div></div>
+      <div class="metric"><div class="num">~40%</div><div class="label">API latency reduction across banking services at Temenos</div></div>
+      <div class="metric"><div class="num">Millions</div><div class="label">Async notifications processed with retries &amp; recovery</div></div>
+      <div class="metric"><div class="num">100+</div><div class="label">Production tickets resolved via root-cause fixes</div></div>
+      <div class="metric"><div class="num">3.9</div><div class="label">M.S. Computer Science GPA, University of Central Florida</div></div>
+    </div>
+  </div>
+
+  <!-- Case studies -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="no">01.</span><h2>Selected work</h2><span class="rule"></span></div>
+      <p class="lead reveal">I like owning features end to end: design, implementation, CI/CD, and production support. Clear interfaces, tests that catch ugly cases, and releases that do not surprise anyone at 2am.</p>
+
+      <article class="case reveal">
+        <div class="case-top"><h3>UCF VERA + AI Guide</h3><span class="where">University of Central Florida · 2025–present</span></div>
+        <p class="tagline">An AI guide with evaluations and guardrails, inside the platform researchers actually use.</p>
+        <div class="pbr">
+          <div>
+            <h4>Problem</h4>
+            <p>Researchers configuring large-scale XR human-subjects studies on VERA, an NSF-funded research platform, had to navigate experiment setup, versioned IRB-stamped consent, payments, and role-based workflows without contextual guidance.</p>
+          </div>
+          <div>
+            <h4>Built</h4>
+            <ul>
+              <li>In-app AI guide: LangGraph agent workflows, MCP tool integration, contextual retrieval / RAG</li>
+              <li>Evaluations and guardrails so answers stay grounded for researcher users</li>
+              <li>React/TypeScript interfaces + Node.js/Express APIs + MongoDB data models</li>
+              <li>Stripe token purchasing: PaymentIntent verification, webhook signature validation, duplicate-credit prevention</li>
+              <li>JWT auth, role-based authorization, rate limiting, WebSocket collaboration</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Result</h4>
+            <ul>
+              <li>Multi-turn study-configuration help live in production</li>
+              <li>Checkout-to-production payments with no duplicate credits across concurrent confirmations and async webhooks</li>
+              <li>238 Playwright tests at 91% coverage, page objects &amp; fixtures, running in GitHub Actions CI</li>
+            </ul>
+          </div>
+        </div>
+        <div class="chips"><span class="chip">LangGraph</span><span class="chip">MCP</span><span class="chip">RAG</span><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">Stripe</span><span class="chip">Playwright</span><span class="chip">AWS</span></div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case-top"><h3>Temenos Banking Middleware</h3><span class="where">Temenos · 2021–2023</span></div>
+        <p class="tagline">Banking integrations where correctness and latency both matter.</p>
+        <div class="pbr">
+          <div>
+            <h4>Problem</h4>
+            <p>Digital banking applications needed secure, reliable access to core account and transaction operations across many partner interfaces — without duplicating service logic for every customer.</p>
+          </div>
+          <div>
+            <h4>Built</h4>
+            <ul>
+              <li>Java/Spring Boot middleware with OAuth 2.0-secured REST and SOAP APIs</li>
+              <li>Reusable request processors, identity filters, configurable JSON/XML transformations</li>
+              <li>Scheduled notification service: Spring Scheduler, Vert.x, ActiveMQ, batches of 50</li>
+              <li>Configurable retries, failed-message recovery, subscription validation</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Result</h4>
+            <ul>
+              <li>~40% API latency reduction via Redis caching and SQL/Hibernate tuning</li>
+              <li>Millions of notifications processed asynchronously with improved delivery reliability</li>
+              <li>100+ production tickets resolved; 93% Java unit test coverage (JUnit/Mockito)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">OAuth 2.0</span><span class="chip">REST/SOAP</span><span class="chip">Redis</span><span class="chip">ActiveMQ</span><span class="chip">Hibernate/JPA</span></div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case-top"><h3>Thomson Reuters Tax Platform</h3><span class="where">Thomson Reuters · 2020–2021</span></div>
+        <p class="tagline">Enterprise tax workflows, modular front end to back end.</p>
+        <div class="pbr">
+          <div>
+            <h4>Problem</h4>
+            <p>ONESOURCE Indirect Tax needed maintainable interfaces and integrations across legacy enterprise tax services exchanging JSON and XML payloads.</p>
+          </div>
+          <div>
+            <h4>Built</h4>
+            <ul>
+              <li>Modular Angular interfaces with RxJS managing asynchronous application state</li>
+              <li>Python/Flask REST integrations connecting application endpoints to tax services</li>
+              <li>C#/.NET refactoring of legacy workflows while preserving behavior</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Result</h4>
+            <ul>
+              <li>Reusable components supporting enterprise tax workflows</li>
+              <li>Reliable JSON/XML exchange across application components</li>
+            </ul>
+          </div>
+        </div>
+        <div class="chips"><span class="chip">Angular</span><span class="chip">RxJS</span><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">REST</span><span class="chip">C#/.NET</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="no">02.</span><h2>Things I've built</h2><span class="rule"></span></div>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter-btn active" data-filter="all" type="button">All</button>
+        <button class="filter-btn" data-filter="ai" type="button">AI / ML</button>
+        <button class="filter-btn" data-filter="systems" type="button">Systems</button>
+      </div>
+      <div class="grid">
+        <article class="project reveal" data-kind="ai">
+          <span class="kind">AI / ML</span>
+          <h3>Phishing URL Detection with GANs</h3>
+          <p>GAN classifier trained on <span class="stat">1M+ URLs</span> at about <span class="stat">97.5% accuracy</span>. Self-attention cut false positives by about 30%. Deployed as an inference service under 200ms.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">TensorFlow</span><span class="chip">Flask</span><span class="chip">GANs</span></div>
+        </article>
+        <article class="project reveal" data-kind="ai">
+          <span class="kind">AI / ML</span>
+          <h3>LLM Retrieval System</h3>
+          <p>RAG pipeline with chunking, embeddings, and semantic search over a vector database. Prompts stay grounded in retrieved context, with logging and latency tracking.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">RAG</span><span class="chip">Embeddings</span><span class="chip">Vector DB</span><span class="chip">LLMs</span></div>
+        </article>
+        <article class="project reveal" data-kind="systems">
+          <span class="kind">Systems</span>
+          <h3>Distributed Web Crawling</h3>
+          <p>Horizontally scalable crawlers with Kafka queues, rate limiting, deduplication, fault tolerance, and monitoring for analytics and ML.</p>
+          <div class="chips"><span class="chip">Java</span><span class="chip">Kafka</span><span class="chip">Docker</span></div>
+        </article>
+        <article class="project reveal" data-kind="systems">
+          <span class="kind">Systems</span>
+          <h3>Service Reliability Monitoring</h3>
+          <p>Ingests logs and metrics to flag latency spikes and error bursts, with trend analysis in a simple web UI.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Monitoring</span><span class="chip">Observability</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toolbox -->
+  <section id="toolbox">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="no">03.</span><h2>Toolbox</h2><span class="rule"></span></div>
+      <div class="toolbox">
+        <div class="tool-group reveal">
+          <h3><span>▹</span> Applied AI</h3>
+          <ul>
+            <li>LangGraph agent workflows</li>
+            <li>MCP (Model Context Protocol)</li>
+            <li>RAG &amp; contextual retrieval</li>
+            <li>LLM evaluations &amp; guardrails</li>
+            <li>Vector databases &amp; embeddings</li>
+            <li>FastAPI</li>
+          </ul>
+        </div>
+        <div class="tool-group reveal">
+          <h3><span>▹</span> Languages &amp; Frameworks</h3>
+          <ul>
+            <li>Python · TypeScript · Java</li>
+            <li>React · Angular · RxJS</li>
+            <li>Node.js / Express</li>
+            <li>Spring Boot · Flask</li>
+            <li>REST / SOAP · WebSockets</li>
+            <li>OAuth 2.0 · JWT / RBAC</li>
+          </ul>
+        </div>
+        <div class="tool-group reveal">
+          <h3><span>▹</span> Data</h3>
+          <ul>
+            <li>PostgreSQL · MySQL</li>
+            <li>MongoDB · Redis</li>
+            <li>SQL tuning · Hibernate/JPA</li>
+            <li>JSON / XML transformations</li>
+          </ul>
+        </div>
+        <div class="tool-group reveal">
+          <h3><span>▹</span> Cloud &amp; Quality</h3>
+          <ul>
+            <li>AWS (EC2, S3, RDS, CloudWatch)</li>
+            <li>Docker · Kubernetes</li>
+            <li>Playwright · Jest · JUnit</li>
+            <li>GitHub Actions CI/CD</li>
+            <li>Structured logging &amp; debugging</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="no">04.</span><h2>Where I've worked</h2><span class="rule"></span></div>
+      <div class="timeline">
+        <div class="job reveal">
+          <p class="when">Jun 2025 — Present</p>
+          <h3>Software Developer <span>@ University of Central Florida (VERA)</span></h3>
+          <p>Building the full-stack platform and in-app AI guide for VERA, an NSF-funded XR research infrastructure project: LangGraph/MCP agents with RAG, evaluations, and guardrails; React/TypeScript + Node.js services on AWS; Stripe payments; Playwright ownership at 238 tests / 91% coverage.</p>
+        </div>
+        <div class="job reveal">
+          <p class="when">Jan 2024 — May 2025</p>
+          <h3>Research Assistant <span>@ University of Central Florida</span></h3>
+          <p>Python data-processing utilities with pandas and Requests to transform structured research datasets, identify inconsistent records, and automate research reporting.</p>
+        </div>
+        <div class="job reveal">
+          <p class="when">Aug 2021 — Jul 2023</p>
+          <h3>Software Engineer <span>@ Temenos</span></h3>
+          <p>Java/Spring Boot banking middleware with OAuth 2.0-secured REST/SOAP APIs, a notification service processing millions of async messages, ~40% latency reduction, and 93% unit test coverage across distributed Agile teams.</p>
+        </div>
+        <div class="job reveal">
+          <p class="when">Nov 2020 — Jun 2021</p>
+          <h3>Software Engineering Intern <span>@ Thomson Reuters</span></h3>
+          <p>Modular Angular/RxJS interfaces for ONESOURCE Indirect Tax and Python/Flask REST integrations exchanging JSON/XML with enterprise tax services.</p>
+        </div>
+      </div>
+
+      <div style="height:40px"></div>
+      <div class="edu reveal">
+        <div>
+          <h3>University of Central Florida</h3>
+          <p>M.S. Computer Science · 2025</p>
+          <p>CVR College of Engineering · B.Tech. Computer Science and Engineering · 2021</p>
+        </div>
+        <div class="gpa">3.9<span style="font-size:1rem;color:var(--muted)"> / 4.0 GPA</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <p class="mono" style="color:var(--teal);margin-bottom:14px">05. What's next?</p>
+      <h2>Get in touch</h2>
+      <p>I'm open to Applied AI and full-stack roles where ownership and reliability matter — based in Orlando, happy to relocate anywhere. Whether you have a question or a role in mind, my inbox is open. The cat and duck approve most emails within one business day.</p>
+      <div class="contact-actions">
+        <a class="btn solid" href="mailto:mungisiri1@gmail.com">Say hello</a>
+        <button class="btn" id="copy-email" type="button">Copy email</button>
+      </div>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      <div class="socials">
+        <a href="https://github.com/sirimungi" target="_blank" rel="noopener" aria-label="Siri Mungi on GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+        <a href="https://www.linkedin.com/in/siri-mungi" target="_blank" rel="noopener" aria-label="Siri Mungi on LinkedIn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+          LinkedIn
+        </a>
+        <a href="mailto:mungisiri1@gmail.com" aria-label="Email Siri Mungi">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm10 8.7L3.2 6h17.6L12 12.7z"/></svg>
+          Email
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="supervisors">Site supervisors: one cat, one duck. Both approve of production systems that hold up.</p>
+    <p>Designed &amp; built by Siri Mungi · Orlando, FL</p>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+
+// Project filters
+var filterBtns = document.querySelectorAll('.filter-btn');
+var projects = document.querySelectorAll('.project');
+filterBtns.forEach(function(btn){
+  btn.addEventListener('click', function(){
+    filterBtns.forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    var f = btn.getAttribute('data-filter');
+    projects.forEach(function(p){
+      var show = (f === 'all' || p.getAttribute('data-kind') === f);
+      p.classList.toggle('hidden', !show);
+    });
+  });
+});
+
+// Copy email
+var copyBtn = document.getElementById('copy-email');
+var copyStatus = document.getElementById('copy-status');
+if (copyBtn) {
+  copyBtn.addEventListener('click', function(){
+    var email = 'mungisiri1@gmail.com';
+    function done(){ copyStatus.textContent = 'Copied — talk soon.'; }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = email; document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ copyStatus.textContent = email; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done).catch(fallback);
+    } else { fallback(); }
+  });
+}
+
+// Reveal on scroll (content stays visible if this never runs)
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.08});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  // Safety net: reveal everything after 2.5s regardless
+  setTimeout(function(){
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }, 2500);
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+}
+</script>
+</body>
 </html>
